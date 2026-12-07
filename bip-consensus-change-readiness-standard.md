@@ -100,17 +100,18 @@ diagnostic of hard-fork status.
 ### 3. Code-audit requirements
 
 Before activation signaling begins, the activation client must meet:
-(A) **diverse independent review** — ≥ 3 reviewers whose organizational
-affiliations differ from each other and from the authors, with prior
-collaboration disclosed (the standard is diverse independent perspective, not
-unachievable "pristine isolation"); (B) **test coverage** — unit, integration,
+(A) **diverse experienced review** — ≥ 5 reviewers, each with prior public
+review (comments or ACKs) on merged consensus-critical changes, from ≥ 3
+distinct organizations (employers or funding sources); each ACK is public and
+tied to the reviewed commit; prior collaboration with the authors is
+disclosed; (B) **test coverage** — unit, integration,
 and regression tests, publicly reproducible; (C) **testnet deployment** —
 ≥ 3 months on signet/testnet, demonstrating activation, enforcement, and (if a
 sunset is included) deactivation; (D) **fuzzing and adversarial testing**;
-(E) **reviewer comprehension** — a named reviewer attests they understand the
-consensus-critical change and can defend it, regardless of whether the code was
-human- or AI-authored (the load-bearing requirement is comprehension, not
-origin disclosure).
+(E) **demonstrated comprehension** — ≥ 2 of the (A) reviewers each publish a
+written analysis of the consensus-critical changes (rule changes, edge cases,
+failure modes) and answer questions on it in a public forum, whether the code
+is human- or AI-authored.
 
 ### 4. Activation-threshold floors
 
@@ -161,11 +162,11 @@ a UASF mechanism is used). No other N/A is permitted.
 5. Rollback procedure; self-executing sunset if labeled "temporary."
 
 **B. Code Quality**
-6. ≥ 3 expert reviewers from distinct organizations; prior collaboration disclosed.
+6. ≥ 5 reviewers, each with prior public review (comments or ACKs) on merged consensus-critical changes, from ≥ 3 distinct organizations; ACKs public and tied to the reviewed commit; prior collaboration disclosed.
 7. Comprehensive unit, integration, and regression tests.
 8. Test-network deployment (signet or testnet) ≥ 3 months; deactivation tested if sunset included.
 9. Fuzzing and adversarial testing performed.
-10. Named human reviewer attests comprehension of consensus-critical code.
+10. ≥ 2 of those reviewers each publish a written analysis of the consensus-critical changes (rule changes, edge cases, failure modes) and answer questions on it in public.
 
 **C. Activation Safety**
 11. Miner-signaling threshold (where used) ≥ 90%.
@@ -225,12 +226,31 @@ floor sits deliberately above that).
 
 **Why diverse review, not "unaffiliated."** Pristine reviewer isolation is
 unachievable in a small developer community and weaponizable when claimed.
-Diverse affiliation plus disclosure is achievable and legible.
+Diverse affiliation plus disclosure is achievable and legible. Requiring prior
+consensus-review history and commit-specific ACKs blocks drive-by approvals.
+The floor is a minimum that Taproot cleared: after a seven-week structured
+review of the draft BIPs 340–342 (3 November to 21 December 2019) whose study
+groups listed about 160 participants, the final commit of Bitcoin Core PR
+#19953 drew nine public ACKs: seven before the merge and two in the five days
+after it. Seven of the nine came from reviewers with prior review on merged
+consensus-critical changes, from at least four organizations (Blockstream,
+Chaincode, and Square Crypto and Paradigm grantees). Five of those seven were
+not BIP authors, from at least three organizations. Their employers, grants and
+BIP co-authorships were on the public record.
 
-**Why comprehension, not origin disclosure.** Code origin (human vs. AI) is
-undetectable on inspection; reviewer comprehension is testable in any review
-forum. The accountable-named-reviewer requirement catches AI, copy-paste, and
-not-understood code uniformly.
+**Why demonstrated comprehension, not attestation or origin disclosure.** Code
+origin (human vs. AI) cannot be verified from the code, and a bare attestation
+is cheap. A published analysis defended under public questioning is checkable
+by anyone, and catches code nobody understands, whether AI-generated or
+copy-pasted. For Taproot, two of the reviewers who ACKed the final commit met
+it: Anthony Towns wrote the weekly notes for the 2019 structured review and
+Jonas Nick published an analysis of x-only public keys, and both answered
+questions in the review's public IRC sessions. Both are also BIP co-authors
+reviewing an implementation written by others, which the floor counts; Nick's
+ACK and analysis both cover the BIP 340 code. Non-author analysis also existed
+(John Newbery's Bitcoin Core PR Review Club sessions on PRs #17977 and #19953,
+July to October 2020, with written notes and logged Q&A), but he did not ACK
+the final commit, so it is not counted here.
 
 **Why advisory (Informational).** The standard's authority is meant to come
 from its usefulness, not from binding anyone. Each node operator decides
@@ -259,7 +279,7 @@ fillable `scorecard.pdf`), and served at
 ## Reference Scorings
 
 Applying the Specification §7 checklist to the public record as of June 2026
-(per-criterion working and evidentiary basis: source paper §5.4, 7th ed. 2026): **Taproot**
+(per-criterion working and evidentiary basis: source paper §5.4, 8th ed. 2026): **Taproot**
 17/17 applicable (Green); **BIP 110** 3/20 (Red); **SegWit2x** ≈5/17
 applicable (Red). A scoring grades the process by which a change was advanced,
 as of the scoring date — not the outcome of its activation. A change can
@@ -269,7 +289,7 @@ above.
 ## References
 
 - A. Fulks, *Consensus Change Standards: A Legal and Technical Framework for
-  Bitcoin Protocol Governance* (7th ed. 2026) — the full treatment; history,
+  Bitcoin Protocol Governance* (8th ed. 2026) — the full treatment; history,
   legal analysis, and objections beyond this BIP's scope remain in the paper.
   DOI 10.5281/zenodo.20651832.
 - Ren Crypto Fish, Steve Lee & Lyn Alden, *Analyzing Bitcoin Consensus: Risks
