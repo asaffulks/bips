@@ -6,6 +6,7 @@
   Type: Informational
   Assigned: ?
   License: CC0-1.0
+  Discussion: 2026-12-07: https://groups.google.com/g/bitcoindev/c/brM1_nJ3Uig
 ```
 
 ## Abstract
