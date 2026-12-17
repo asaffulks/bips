@@ -70,7 +70,9 @@ emergency hard fork is evaluated against the emergency standards (Specification
 ### 1. Submission requirements
 
 A proposal submitted for review should include, at minimum: (A) a clear,
-empirically supported **problem statement**; (B) a complete **technical
+empirically supported **problem statement**, with a short plain-English summary
+of the problem and the change that a non-technical user can follow; (B) a
+complete **technical
 specification** sufficient for independent implementation; (C) a
 **backward-compatibility analysis** identifying every transaction/script type
 affected and quantifying users and value at risk; (D) a fully specified
@@ -156,7 +158,7 @@ proposal that activated before any published standard existed) and
 a UASF mechanism is used). No other N/A is permitted.
 
 **A. Proposal Quality**
-1. Clear, empirically supported problem statement.
+1. Clear, empirically supported problem statement, with a short plain-English summary of the problem and the change that a non-technical user can follow.
 2. Complete technical specification; independently implementable.
 3. Backward-compatibility analysis covering all affected transaction types, scripts, and use cases.
 4. Fully specified activation mechanism (threshold, timeline, failure mode).
